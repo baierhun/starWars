@@ -34,8 +34,8 @@ public class AllPeopleWindow extends BasicWindow {
         for (Person person : people) {
             int i = person.url().indexOf("people/") + "people/".length();
             id = Integer.valueOf(person.url().substring(i, person.url().length() - 1));
-            alb.addItem("(" + id + ")" + person.name(), () -> {
-            });
+            alb.addItem("(" + id + ")" + person.name(),
+                    () -> ui.showPersonWindow(person));
         }
         panel.addComponent(new Button("Back", () -> ui.closeWindow(this)));
 
